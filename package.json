@@ -42,7 +42,7 @@
     "ci:test": "npm --prefix ui ci && npm --prefix webapp ci && vitest run"
   },
   "dependencies": {
-    "ws": "^8.21.0"
+    "ws": "^8.23.3"
   },
   "devDependencies": {
     "@signalk/server-api": "^2.30.0",
