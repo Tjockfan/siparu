@@ -12,6 +12,22 @@ nothing to the boat: four for pairing (a tap at the helm), one for the fuel sour
 engine feeds voyage fuel) and two for correcting a passage the detector split or joined
 wrongly. CI proves both on every commit, and an eighth write route fails the build.
 
+## [0.2.26] - 2026-12-21
+
+### Security
+
+- **The socket library moves to `ws` 8.23.4.** Five advisories were published against its
+  8.x line in November and December, each a way for the far end of a socket to stall or
+  bring down the process holding the other end (GHSA-37g9-w4hg-h9qr, GHSA-rx28-c24h-x234,
+  GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). The only socket the boat
+  opens is the one to the relay, with compression off and a 64 KiB ceiling on what she
+  reads, so the far end here is the relay or something standing in front of it. The
+  required range is raised with it: no install of this release resolves below the fix. A
+  boat on an earlier release keeps the copy she was installed with until the plugin is
+  updated.
+- The dashboard's router moves to 7.18.8, clearing two advisories that apply only to a
+  server rendering mode this app does not use (GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj).
+
 ## [0.2.25] - 2026-10-23
 
 ### Changed
@@ -1311,6 +1327,7 @@ being able to delete it is the point.
   and instrument history stored as hourly NDJSON with rollups, an automatic voyage engine,
   a chart, and a GET-only REST API.
 
+[0.2.26]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.26
 [0.2.25]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.25
 [0.2.24]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.24
 [0.2.23]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.23
