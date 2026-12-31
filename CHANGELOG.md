@@ -12,6 +12,16 @@ nothing to the boat: four for pairing (a tap at the helm), one for the fuel sour
 engine feeds voyage fuel) and two for correcting a passage the detector split or joined
 wrongly. CI proves both on every commit, and an eighth write route fails the build.
 
+## [0.2.27] - 2026-12-31
+
+### Changed
+
+- **Watching from ashore is free for everyone until 1 June 2027**, and the Remote page at the
+  helm says so beside the button that turns it on. The sentence goes away by itself when that
+  day is over. Nothing else about pairing changes: she reports nowhere until somebody aboard
+  links her, and then only to the screens her owner has named.
+- The README says what each half costs.
+
 ## [0.2.26] - 2026-12-21
 
 ### Security
@@ -1327,6 +1337,7 @@ being able to delete it is the point.
   and instrument history stored as hourly NDJSON with rollups, an automatic voyage engine,
   a chart, and a GET-only REST API.
 
+[0.2.27]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.27
 [0.2.26]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.26
 [0.2.25]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.25
 [0.2.24]: https://github.com/Tjockfan/siparu/releases/tag/v0.2.24
