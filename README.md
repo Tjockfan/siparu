@@ -12,6 +12,14 @@ engines gets three sets of readings, and a boat with no generator gets no
 generator tab. The same gauges are also served over the API (`GET /live`,
 `GET /inventory`).
 
+## What it costs
+
+The plugin, the recorder and the dashboard aboard are free and stay free, with no
+account and no limit. Watching her from ashore goes through siparu.app: you open
+an account there and pair her with a code from her own screen. That part is free
+for everyone until 1 June 2027, and no card is asked for. After that it is €360 a
+year for one boat, VAT included, and nothing is charged unless you buy it.
+
 ## Principles
 
 - **Read-only.** The plugin never writes to your boat: no deltas are emitted,

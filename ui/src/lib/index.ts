@@ -10,3 +10,4 @@ export * from "./fuelSource";
 export * from "./aisPrefs";
 export * from "./sealing";
 export * from "./securityNotice";
+export * from "./freeShore";

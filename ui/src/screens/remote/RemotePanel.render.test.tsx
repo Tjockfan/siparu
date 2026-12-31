@@ -115,6 +115,29 @@ describe("the two clusters", () => {
     expect(html).toContain("T3HB-AH37-8SXB-NQR0");
   });
 
+  /**
+   * What it costs is wondered at beside the button that turns it on, and nowhere else on this
+   * page: a boat already linked is past the question.
+   */
+  it("says beside the turn-on button until when it is free, and stops saying so after", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(Date.parse("2027-06-01T12:00:00Z"));
+      const off = await draw({ state: "idle" });
+      expect(off).toContain("not linked to an account.");
+      expect(off).toMatch(/free for everyone until 1\sJune\s2027/);
+      expect(await draw({ state: "expired" })).toMatch(/free for everyone until 1\sJune\s2027/);
+      expect(await draw(paired)).not.toMatch(/2027/);
+
+      vi.setSystemTime(Date.parse("2027-06-03T00:00:00Z"));
+      const later = await draw({ state: "idle" });
+      expect(later).toContain("not linked to an account.");
+      expect(later).not.toMatch(/2027/);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("draws no screens cluster over a boat with nothing to list", async () => {
     const html = await draw(paired, null);
     // One heading band on the page, and it is the link's.

@@ -19,6 +19,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { REFUSING, useApi, type PairScreen, type SealingStatus, type UplinkStatus } from "../../data/api";
 import { ageOf } from "../../lib/age";
+import { SHORE_FREE_DAY, shoreIsFree } from "../../lib/freeShore";
 import { screenRefusals, sealingNotice } from "../../lib/sealing";
 import { usePolling } from "../../data/usePolling";
 import SecurityWarning from "../../components/SecurityWarning";
@@ -332,6 +333,9 @@ export default function RemotePanel({ sealing }: { sealing?: SealingStatus | nul
                 {data.state === "expired"
                   ? "The code expired. Nothing was linked."
                   : "Off - this boat is not linked to an account."}
+                {/* Said beside the button that turns it on, because that is where a person
+                    wonders what it costs. */}
+                {shoreIsFree() ? ` Watching her from ashore is free for everyone until ${SHORE_FREE_DAY}.` : null}
               </div>
             </div>
             {!locked && btn(data.state === "expired" ? "New code" : "Turn on", () => act(pair.start))}
